@@ -142,3 +142,32 @@
 .project-visual.stage.maroon{--a:#7a0a0c;--b:#2a0001;--glow:#e8a39a}
 .archive-more{display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:32px!important;background:repeating-linear-gradient(135deg,transparent 0 14px,#ffffff05 14px 15px);transition:background-color .35s}.archive-more:hover{background-color:#11100f}.archive-more h2{font-size:clamp(28px,3vw,40px)!important;letter-spacing:-.04em;max-width:340px;margin:12px 0 10px!important}.archive-more p{position:static!important;color:#8f8578;line-height:1.6;font:13px/1.6 var(--sans)!important;max-width:340px;margin:0}.archive-more svg{position:absolute;top:28px;right:28px;bottom:auto!important;color:var(--coral)}@media(max-width:900px){.archive-more{min-height:200px}}
 .archive-more{position:relative}
+
+/* ---- Layout refinement pass (Nov 2026) ----------------------------------
+   One shared content edge for every section, calmer rhythm, readable labels. */
+.eyebrow{font-size:12px;letter-spacing:.1em;color:#a99f91}
+.gh-stats small,.gh-foot,.experience-link,.gh-week b{font-size:11px}
+.project-meta p,.project-meta>span{font-size:11.5px}
+.approach,.services,.experience,.faq-section,.github{padding-block:clamp(96px,10vw,136px)}
+@media(min-width:901px){
+  /* Label | headline | action: the headline starts on the same 25% edge as the content below it */
+  .section-head{grid-template-columns:25% minmax(0,1fr) auto;column-gap:0;margin-bottom:72px;align-items:end}
+  .section-head .eyebrow{align-self:start;margin:14px 0 0}
+  .section-head .text-link{margin-bottom:12px}
+  .project-grid{gap:72px 4.5vw}
+  .project-card.offset{margin-top:96px}
+  .experience-link{margin-top:40px}
+  .gh-activity{margin-left:25%}
+  /* Inner pages share the home page's 5.2% side margin, so edges line up across the site */
+  .inner-hero,.case-head,.case-copy,.contact,.profile-section,.about-hero{padding-inline:5.2%}
+  .project-stack{padding-inline:5.2%}
+  .inner-hero{min-height:560px;padding-block:110px 90px}
+  .inner-hero>p:last-child{margin-top:36px}
+  .archive{padding-top:32px}
+  .step>span:first-child,.service>span:first-child{font-size:11px}
+}
+@media(max-width:900px){
+  .approach,.services,.experience,.faq-section,.github{padding-block:84px}
+  .section-head{margin-bottom:44px}
+  .project-grid{gap:56px}
+}
